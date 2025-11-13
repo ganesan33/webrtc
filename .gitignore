@@ -1,0 +1,18 @@
+# Dependencies
+node_modules/
+package-lock.json
+
+# Environment variables - NEVER COMMIT THESE!
+.env
+.env.local
+.env.production
+.env.*.local
+
+# Logs
+logs
+*.log
+
+# OS files
+.DS_Store
+.vscode/
+.idea/

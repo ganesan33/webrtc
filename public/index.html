@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WebRTC Voice Call with Transcription</title>
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/microsoft-cognitiveservices-speech-sdk@latest/distrib/browser/microsoft.cognitiveservices.speech.sdk.bundle-min.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>🎙️ WebRTC Voice Call with Live Transcription</h1>
+        
+        <!-- User List Section -->
+        <div class="section">
+            <h2>👥 Online Users</h2>
+            <div id="usersList" class="users-list">
+                <p class="info">No users online</p>
+            </div>
+        </div>
+
+        <!-- Call Controls Section -->
+        <div class="section">
+            <h2>📞 Call Controls</h2>
+            <div class="controls">
+                <button id="endCall" disabled>🛑 End Call</button>
+                <button id="toggleCaptions" disabled>📝 Enable Captions</button>
+                <select id="languageSelect" disabled>
+                    <option value="ta-IN">Tamil (தமிழ்)</option>
+                    <option value="ml-IN">Malayalam (മലയാളം)</option>
+                    <option value="te-IN">Telugu (తెలుగు)</option>
+                    <option value="kn-IN">Kannada (ಕನ್ನಡ)</option>
+                    <option value="hi-IN">Hindi (हिन्दी)</option>
+                    <option value="en-IN">English (India)</option>
+                </select>
+            </div>
+            <p id="status" class="status">🔴 Not Connected</p>
+        </div>
+
+        <!-- Text to Speech Section -->
+        <div class="section">
+            <h2>🔊 Text to Speech</h2>
+            <div class="tts-container">
+                <div class="tts-input-group">
+                    <textarea id="ttsText" placeholder="Type text to send as speech..." rows="3" disabled></textarea>
+                    <div class="tts-controls">
+                        <select id="ttsVoiceSelect" disabled>
+                            <option value="ta-IN-PallaviNeural">Tamil - Female (Pallavi)</option>
+                            <option value="ta-IN-ValluvarNeural">Tamil - Male (Valluvar)</option>
+                            <option value="ml-IN-MidhunNeural">Malayalam - Male (Midhun)</option>
+                            <option value="ml-IN-SobhanaNeural">Malayalam - Female (Sobhana)</option>
+                            <option value="te-IN-MohanNeural">Telugu - Male (Mohan)</option>
+                            <option value="te-IN-ShrutiNeural">Telugu - Female (Shruti)</option>
+                            <option value="kn-IN-GaganNeural">Kannada - Male (Gagan)</option>
+                            <option value="kn-IN-SapnaNeural">Kannada - Female (Sapna)</option>
+                            <option value="hi-IN-MadhurNeural">Hindi - Male (Madhur)</option>
+                            <option value="hi-IN-SwaraNeural">Hindi - Female (Swara)</option>
+                            <option value="en-IN-NeerjaNeural">English - Female (Neerja)</option>
+                            <option value="en-IN-PrabhatNeural">English - Male (Prabhat)</option>
+                        </select>
+                        <button id="sendTTS" disabled>🎤 Send Speech</button>
+                        <button id="previewTTS" disabled>▶️ Preview</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Audio Levels Section -->
+        <div class="section">
+            <h2>🔊 Audio Levels</h2>
+            <div class="audio-levels">
+                <p class="level" id="localLevel"></p>
+                <p class="level" id="remoteLevel"></p>
+            </div>
+        </div>
+
+        <!-- Captions Section -->
+        <div class="section">
+            <h2>💬 Live Transcription</h2>
+            <div class="captions-container">
+                <div class="caption local-caption">
+                    <h3>🎤 You</h3>
+                    <div id="localCaption" class="caption-text"></div>
+                </div>
+                <div class="caption remote-caption">
+                    <h3>🔊 Remote User</h3>
+                    <div id="remoteCaption" class="caption-text"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Call Request Modal -->
+    <div id="callModal" class="modal">
+        <div class="modal-content">
+            <h2>📞 Incoming Call</h2>
+            <p id="callerName">Unknown User</p>
+            <div class="modal-buttons">
+                <button id="acceptCall" class="btn-accept">✅ Accept</button>
+                <button id="rejectCall" class="btn-reject">❌ Reject</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
